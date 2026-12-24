@@ -33,6 +33,7 @@ import {
   triggerBlobDownload,
 } from '../lib/utils';
 import type { AppSettings, BackupPayload, Language } from '../types';
+import { CloudSyncCard } from './CloudSyncCard';
 import { ModalSheet } from './ModalSheet';
 import type { PinModalMode } from './PinLockModal';
 import { PWAInstallButton } from './PWAInstallButton';
@@ -546,6 +547,16 @@ export const SettingsBackupModal: React.FC<SettingsBackupModalProps> = ({
             {t.backup.saveSettings}
           </button>
         </form>
+
+        {/* Firebase Cloud Sync (Google Sign-In) */}
+        <CloudSyncCard
+          state={state}
+          lang={lang}
+          isOnline={isOnline}
+          onRestoreState={onRestoreState}
+          requireUnlock={requireUnlock}
+          onNotify={onNotify}
+        />
 
         {/* JSON Backup & Restore */}
         <section className="space-y-3 border-b border-[#E3ECE7] pb-5 dark:border-[#1E352D]">

@@ -1,0 +1,62 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile saved on Google Sign-In.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 200 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "lastLoginAtIso": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["uid", "ownerUid", "lastLoginAtIso"]
+    },
+    "MizanMainState": {
+      "title": "MizanMainState",
+      "description": "Primary Markaz backup state owned by a single signed-in teacher/user (PDF binary blobs stay in local IndexedDB).",
+      "type": "object",
+      "properties": {
+        "schemaVersion": { "type": "number" },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "updatedAtIso": { "type": "string", "maxLength": 64 },
+        "settings": { "type": "object" },
+        "students": { "type": "array" },
+        "attendance": { "type": "array" },
+        "fees": { "type": "array" },
+        "hifzLogs": { "type": "array" },
+        "scores": { "type": "array" },
+        "timetable": { "type": "array" },
+        "resources": { "type": "array" }
+      },
+      "required": ["ownerUid", "updatedAtIso"]
+    },
+    "MizanStudyProgress": {
+      "title": "MizanStudyProgress",
+      "description": "Offline Study Hub and Quran Tools local progress snapshot (99 Names, Kids Surahs, ESSLCE best score, bookmarks, planner).",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "updatedAtIso": { "type": "string", "maxLength": 64 },
+        "entries": { "type": "object" }
+      },
+      "required": ["ownerUid", "updatedAtIso", "entries"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user's Google profile record."
+    },
+    "users/{userId}/mizan/main": {
+      "schema": { "$ref": "#/entities/MizanMainState" },
+      "description": "Authenticated user's Markaz records backup."
+    },
+    "users/{userId}/mizan/study_progress": {
+      "schema": { "$ref": "#/entities/MizanStudyProgress" },
+      "description": "Authenticated user's Study Hub and Quran Tools progress."
+    }
+  }
+}

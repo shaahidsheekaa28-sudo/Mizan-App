@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { onAuthStateChanged, type User } from 'firebase/auth';
 import {
   BookOpen,
   CalendarDays,
@@ -21,6 +22,7 @@ import { EducationView, type EducationSubTab } from './components/EducationView'
 import { HifzView } from './components/HifzView';
 import { HomeDashboard } from './components/HomeDashboard';
 import { LibraryView } from './components/LibraryView';
+import { LoginScreen } from './components/LoginScreen';
 import { ParentReportModal } from './components/ParentReportModal';
 import { PinLockModal, type PinModalMode } from './components/PinLockModal';
 import { SettingsBackupModal } from './components/SettingsBackupModal';
@@ -40,6 +42,8 @@ import {
 } from './data/userStudents';
 import { useOnlineStatus } from './hooks/useOnlineStatus';
 import { CALENDAR_TEXTS, getSavedHijriOffset, saveHijriOffset } from './lib/calendar';
+import { auth } from './lib/firebase';
+import { saveUserProfile } from './lib/firebaseSync';
 import {
   deleteLibraryFile,
   loadAppState,
@@ -114,9 +118,29 @@ export default function App() {
   const [toast, setToast] = useState<string>('');
   const toastTimerRef = useRef<number | null>(null);
   const [logoFallback, setLogoFallback] = useState(false);
+  const [authUser, setAuthUser] = useState<User | null>(null);
+  const [authReady, setAuthReady] = useState(false);
 
   const isOnline = useOnlineStatus();
   const t = TRANSLATIONS[lang];
+
+  // Track Firebase authentication state so signed-out users see LoginScreen first
+  useEffect(() => {
+    const unsub = onAuthStateChanged(auth, (nextUser) => {
+      setAuthUser(nextUser);
+      setAuthReady(true);
+      if (nextUser) {
+        void saveUserProfile(nextUser).catch(() => {
+          // Non-blocking if offline or rules aren't published yet
+        });
+      } else {
+        setSettingsOpen(false);
+        setCalendarOpen(false);
+        setMenuDrawerOpen(false);
+      }
+    });
+    return unsub;
+  }, []);
 
   // Sync HTML lang, dir (automatic RTL for Arabic), and theme-color
   useEffect(() => {
@@ -511,6 +535,39 @@ export default function App() {
           lang,
         })
       : '';
+
+  if (!authReady) {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-[#F4F7F5] text-[#0E1F19] dark:bg-[#0A1411] dark:text-[#EDF4F0]">
+        <img
+          src={logoFallback ? '/icon.svg' : BRAND_ICON}
+          alt={t.appName}
+          onError={() => setLogoFallback(true)}
+          className="h-14 w-14 rounded-2xl object-cover shadow-md"
+        />
+        <p className="font-display text-sm font-medium text-[#5A7269] dark:text-[#8BA69B]">
+          {t.common.loading}
+        </p>
+      </div>
+    );
+  }
+
+  if (!authUser) {
+    return (
+      <LoginScreen
+        lang={lang}
+        isDark={isDark}
+        onChangeLang={setLang}
+        onToggleTheme={() => setIsDark((d) => !d)}
+        onSignedIn={(user) => {
+          setAuthUser(user);
+          setActiveTab('home');
+          setToolsOpen(false);
+          setStudyHubOpen(false);
+        }}
+      />
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#F4F7F5] text-[#0E1F19] dark:bg-[#0A1411] dark:text-[#EDF4F0]">
