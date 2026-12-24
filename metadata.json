@@ -1,0 +1,6 @@
+{
+  "name": "Noor App",
+  "description": "Offline-first Material Design 3 PWA for a Markaz and learning center managing Quran Hifz, Grades 1–10 modern education, PDF textbooks, summaries, practice questions, attendance, fees, and parent reports in 4 languages.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

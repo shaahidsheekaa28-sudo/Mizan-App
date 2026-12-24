@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#064E3B"/>
+  <g stroke="#E2B857" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Central Balance Pillar -->
+    <line x1="256" y1="108" x2="256" y2="338"/>
+    <circle cx="256" cy="108" r="12" fill="#F3D992" stroke="none"/>
+    <!-- Balance Beam -->
+    <path d="M132 146 Q256 126 380 146"/>
+    <!-- Left Scale Pan -->
+    <line x1="142" y1="145" x2="114" y2="220"/>
+    <line x1="142" y1="145" x2="170" y2="220"/>
+    <path d="M106 220 Q142 252 178 220 Z" fill="#D4A94A" fill-opacity="0.22"/>
+    <!-- Right Scale Pan -->
+    <line x1="370" y1="145" x2="342" y2="220"/>
+    <line x1="370" y1="145" x2="398" y2="220"/>
+    <path d="M334 220 Q370 252 406 220 Z" fill="#D4A94A" fill-opacity="0.22"/>
+    <!-- Open Book Base -->
+    <path d="M256 376V294C226 276 180 272 138 282V364C180 354 226 358 256 376Z" fill="#D4A94A" fill-opacity="0.12"/>
+    <path d="M256 376V294C286 276 332 272 374 282V364C332 354 286 358 256 376Z" fill="#D4A94A" fill-opacity="0.12"/>
+    <path d="M116 388 Q256 372 396 388" stroke-width="12"/>
+  </g>
+</svg>
