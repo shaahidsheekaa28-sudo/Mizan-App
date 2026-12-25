@@ -1,0 +1,351 @@
+{
+  "app_name": "Mizan App",
+  "curriculum": "Ethiopian New Curriculum",
+  "subject": "Chemistry",
+  "grade": 10,
+  "unit": {
+    "number": 2,
+    "title": {
+      "en": "Solutions",
+      "om": "Bulbuloota"
+    }
+  },
+  "topic": {
+    "en": "Concentration Units, Derivations & Unit Cancellation",
+    "om": "Safartuuwwan Cunqoo, Akkaataa Foormulaawwan Wal Irraa Bahanii fi Safartuuwwan Wal Haqan"
+  },
+  "concepts": [
+    {
+      "id": "molarity",
+      "symbol": "M",
+      "name": {
+        "en": "Molarity (M)",
+        "om": "Molarity (M)"
+      },
+      "definition": {
+        "en": "Molarity (M) is the number of moles of solute dissolved per one liter (1 L) of solution.",
+        "om": "Molarity (M) jechuun lakkoofsa moolii wanta bulbulamee (solute) kan liitira tokko (1 L) bulbuloo (solution) keessatti argamuudha."
+      },
+      "formula": "M = \\frac{n}{V}",
+      "applications": [
+        {
+          "en": "It is used to prepare standard laboratory solutions and calculate chemical reaction stoichiometry.",
+          "om": "Laaboraatoorii keessatti bulbuloota qopheessuu fi walnyaatinsa keemikaalaa (stoichiometry) shallaguuf gargaara."
+        },
+        {
+          "en": "Because solution volume expands or contracts with heat, Molarity changes when temperature changes.",
+          "om": "Qabeen bulbuloo ho'a waliin waan babal'atuuf ykn walitti sunturuuf, gatiin Molarity ho'a irratti hundaa'ee ni jijjiirama."
+        }
+      ]
+    },
+    {
+      "id": "molality",
+      "symbol": "m_molality",
+      "name": {
+        "en": "Molality (m)",
+        "om": "Molality (m)"
+      },
+      "definition": {
+        "en": "Molality (m) is the number of moles of solute dissolved per one kilogram (1 kg) of pure solvent.",
+        "om": "Molality (m) jechuun lakkoofsa moolii wanta bulbulamee (solute) kan kiiloogiraama tokko (1 kg) bulbulaa qulqulluu (solvent) keessatti argamuudha."
+      },
+      "formula": "m_{\\text{molality}} = \\frac{n}{W_{\\text{solvent}}}",
+      "applications": [
+        {
+          "en": "Because mass does not change with temperature, Molality remains constant during heating or cooling.",
+          "om": "Hangi (mass) ho'aan waan hin jijjiiramneef, Molality yeroo ho'isuu ykn qorrisuu dhaabbataa ta'ee tura."
+        },
+        {
+          "en": "It is essential for studying colligative properties such as boiling point elevation and freezing point depression.",
+          "om": "Amaloota colligative kanneen akka ol-ka'iinsa qabxii danfinaa fi gadi-bu'iinsa qabxii qorraa qorachuuf baay'ee barbaachisaadha."
+        }
+      ]
+    },
+    {
+      "id": "normality",
+      "symbol": "N",
+      "name": {
+        "en": "Normality (N)",
+        "om": "Normality (N)"
+      },
+      "definition": {
+        "en": "Normality (N) is the number of gram equivalents of solute dissolved per one liter (1 L) of solution.",
+        "om": "Normality (N) jechuun lakkoofsa gram equivalent wanta bulbulamee kan liitira tokko (1 L) bulbuloo keessatti argamuudha."
+      },
+      "formula": "N = \\frac{eq}{V}",
+      "applications": [
+        {
+          "en": "It directly measures the reactive capacity of acids and bases in titration without balancing full mole ratios first.",
+          "om": "Titration asiidii fi beezii keessatti humna walnyaatinsaa kallattiin madaaluuf gargaara."
+        },
+        {
+          "en": "It is also used in redox reactions, water hardness testing, and measuring blood electrolytes (meq/L).",
+          "om": "Walnyaatinsa redox, jabaatina bishaanii safaruu, fi albuudota dhiiga keessaa (meq/L) madaaluufis ni oola."
+        }
+      ]
+    },
+    {
+      "id": "dilution",
+      "symbol": "M1V1=M2V2",
+      "name": {
+        "en": "Dilution (M1V1 = M2V2)",
+        "om": "Dilution — Bulbuloo Laaffisuu (M1V1 = M2V2)"
+      },
+      "definition": {
+        "en": "Dilution is the process of lowering the concentration of a solution by adding more pure solvent while keeping the moles of solute constant.",
+        "om": "Dilution jechuun bulbulaa qulqulluu dabaluudhaan cunqoo bulbuloo gadi buusuu yoo ta'u, lakkoofsi moolii wanta bulbulamee garuu dhaabbataadha."
+      },
+      "formula": "M_1V_1 = M_2V_2",
+      "applications": [
+        {
+          "en": "It helps pharmacists prepare safe medication dosages and allows labs to dilute strong, hazardous stock acids safely.",
+          "om": "Faarmaasistoonni qoricha hamma sirriitti akka laaffisanii fi laaboraatooriin asiidota jabaatoo miidhaa geessisan gara sadarkaa nagaatti akka laaffisan gargaara."
+        }
+      ]
+    }
+  ],
+  "symbol_key": [
+    {
+      "symbol": "N",
+      "name": "Normality",
+      "unit": "eq/L or N",
+      "description": {
+        "en": "Number of gram equivalents per liter of solution",
+        "om": "Lakkoofsa gram equivalents liitira tokko keessatti"
+      }
+    },
+    {
+      "symbol": "M",
+      "name": "Molarity",
+      "unit": "mol/L or M",
+      "description": {
+        "en": "Number of moles per liter of solution",
+        "om": "Lakkoofsa moolii liitira tokko keessatti"
+      }
+    },
+    {
+      "symbol": "m_molality",
+      "name": "Molality",
+      "unit": "mol/kg or m",
+      "description": {
+        "en": "Number of moles per kilogram of solvent",
+        "om": "Lakkoofsa moolii kiiloogiraama bulbulaa tokko keessatti"
+      }
+    },
+    {
+      "symbol": "eq",
+      "name": "Gram equivalents",
+      "unit": "eq",
+      "description": {
+        "en": "Number of gram equivalents of solute",
+        "om": "Lakkoofsa gram equivalents"
+      }
+    },
+    {
+      "symbol": "Eq.wt",
+      "name": "Equivalent weight",
+      "unit": "g/eq",
+      "description": {
+        "en": "Molar mass divided by equivalence factor z",
+        "om": "Ulfaatina equivalent"
+      }
+    },
+    {
+      "symbol": "m",
+      "name": "Mass of solute",
+      "unit": "g",
+      "description": {
+        "en": "Mass of the dissolved solute in grams",
+        "om": "Hanga wanta bulbulamee"
+      }
+    },
+    {
+      "symbol": "MM",
+      "name": "Molar mass",
+      "unit": "g/mol",
+      "description": {
+        "en": "Molar mass of the solute",
+        "om": "Molar mass wanta bulbulamee"
+      }
+    },
+    {
+      "symbol": "n",
+      "name": "Number of moles",
+      "unit": "mol",
+      "description": {
+        "en": "Number of moles (m / MM)",
+        "om": "Lakkoofsa moolii (m / MM)"
+      }
+    },
+    {
+      "symbol": "V",
+      "name": "Volume of solution",
+      "unit": "L",
+      "description": {
+        "en": "Volume of solution in liters (1 L = 1000 mL)",
+        "om": "Qabee bulbuloo liitiraan (1 L = 1000 mL)"
+      }
+    },
+    {
+      "symbol": "W_solvent",
+      "name": "Mass of solvent",
+      "unit": "kg",
+      "description": {
+        "en": "Mass of solvent in kilograms (1 kg = 1000 g)",
+        "om": "Hanga bulbulaa kiiloogiraamaan (1 kg = 1000 g)"
+      }
+    },
+    {
+      "symbol": "z",
+      "name": "Equivalence factor",
+      "unit": "eq/mol",
+      "description": {
+        "en": "Number of transferable H+, OH-, or total charges",
+        "om": "Lakkoofsa H+, OH-, ykn chaarjii"
+      }
+    }
+  ],
+  "formula_derivations": [
+    {
+      "id": "step_a_gram_equivalents",
+      "title": {
+        "en": "Step A: Deriving Gram Equivalents (eq)",
+        "om": "Step A: Lakkoofsa Gram Equivalents Baasuu"
+      },
+      "steps": [
+        {
+          "step_number": 1,
+          "explanation": {
+            "en": "Start with the basic definitions of gram equivalents and equivalent weight.",
+            "om": "Hiika bu'uuraa gram equivalents fi equivalent weight irraa jalqabi."
+          },
+          "equation": "eq = \\frac{m}{Eq.wt} \\quad \\text{and} \\quad Eq.wt = \\frac{MM}{z}"
+        },
+        {
+          "step_number": 2,
+          "explanation": {
+            "en": "Substitute Eq.wt into the first equation and multiply by the reciprocal of the denominator.",
+            "om": "Bakka Eq.wt foormulaa jalqabaa keessa galchiitii hirmaataa jalaa garagalchuun baay'isi."
+          },
+          "equation": "eq = \\frac{m}{\\left(\\frac{MM}{z}\\right)} = \\frac{m}{MM} \\times z"
+        },
+        {
+          "step_number": 3,
+          "explanation": {
+            "en": "Since moles (n) equal m / MM, this simplifies to eq = n * z.",
+            "om": "Sababa mooliin (n) m / MM ta'eef, gara eq = n * z tti gabaabbata."
+          },
+          "equation": "eq = n \\times z"
+        }
+      ]
+    },
+    {
+      "id": "step_b_normality_and_mass",
+      "title": {
+        "en": "Step B: Deriving Normality (N) & Mass (m)",
+        "om": "Step B: Normality fi Mass Baasuu"
+      },
+      "steps": [
+        {
+          "step_number": 1,
+          "explanation": {
+            "en": "Substitute eq = (m / MM) * z into the Normality definition N = eq / V.",
+            "om": "Gatii eq = (m / MM) * z hiika Normality N = eq / V keessa galchi."
+          },
+          "equation": "N = \\frac{\\frac{m}{MM} \\times z}{V} = \\frac{m}{MM \\times V} \\times z"
+        },
+        {
+          "step_number": 2,
+          "explanation": {
+            "en": "To solve for mass (m), cross-multiply and divide both sides by z so z cancels out.",
+            "om": "Hanga (m) argachuuf qaxxaamura baay'isiitii gama lamaanuu z dhaan hiri akka z wal haquuf."
+          },
+          "equation": "\\frac{N \\times MM \\times V}{z} = \\frac{m \\times \\cancel{z}}{\\cancel{z}} \\implies m = \\frac{N \\times MM \times V}{z}"
+        },
+        {
+          "step_number": 3,
+          "explanation": {
+            "en": "Grouping (m / (MM * V)) as Molarity (M) gives the direct relation N = M * z.",
+            "om": "Kutaa (m / (MM * V)) akka Molarity (M) yoo fudhanne, walitti dhufeenya N = M * z arganna."
+          },
+          "equation": "N = M \\times z"
+        }
+      ]
+    },
+    {
+      "id": "step_c_molarity_molality_dilution",
+      "title": {
+        "en": "Step C: Deriving Molarity (M), Molality (m) & Dilution",
+        "om": "Step C: Molarity, Molality fi Dilution Baasuu"
+      },
+      "steps": [
+        {
+          "step_number": 1,
+          "explanation": {
+            "en": "Substitute n = m / MM into M = n / V to get the main Molarity formula.",
+            "om": "Foormulaa guddaa Molarity argachuuf n = m / MM gara M = n / V galchi."
+          },
+          "equation": "M = \\frac{m}{MM \\times V} \\implies m = M \\times MM \\times V"
+        },
+        {
+          "step_number": 2,
+          "explanation": {
+            "en": "Substitute n = m / MM into m_molality = n / W_solvent to get the main Molality formula.",
+            "om": "Foormulaa guddaa Molality argachuuf n = m / MM gara m_molality = n / W_solvent galchi."
+          },
+          "equation": "m_{\\text{molality}} = \\frac{m}{MM \\times W_{\\text{solvent}}}"
+        },
+        {
+          "step_number": 3,
+          "explanation": {
+            "en": "During dilution, initial moles equal final moles (n1 = n2), which gives M1V1 = M2V2.",
+            "om": "Yeroo bulbuloo laaffisnu mooliin jalqabaa fi xumuraa wal-qixa (n1 = n2), kunis M1V1 = M2V2 kenna."
+          },
+          "equation": "M_1 \\times V_1 = M_2 \\times V_2 \\implies M_2 = \\frac{M_1 \\times V_1}{V_2}"
+        }
+      ]
+    }
+  ],
+  "unit_cancellations": [
+    {
+      "id": "normality_unit",
+      "title": "Normality (N) Unit Cancellation",
+      "explanation": {
+        "en": "For Normality, g and mol cancel out, leaving eq/L (which equals N).",
+        "om": "Normality keessatti g fi mol wal haquudhaan eq/L (isa N jedhamu) qofatu hafa."
+      },
+      "equation": "N = \\frac{\\cancel{\\text{g}}}{\\left(\\frac{\\cancel{\\text{g}}}{\\cancel{\\text{mol}}}\\right) \\times \\text{L}} \\times \\frac{\\text{eq}}{\\cancel{\\text{mol}}} = \\frac{\\text{eq}}{\\text{L}} = \\mathbf{\\text{N}}",
+      "resulting_unit": "eq/L (or N)"
+    },
+    {
+      "id": "mass_from_normality_unit",
+      "title": "Mass (m) Unit Cancellation from Normality",
+      "explanation": {
+        "en": "When solving for mass (m), L and eq/mol cancel out, leaving grams (g).",
+        "om": "Yeroo hanga (m) barbaannu, L fi eq/mol wal haquudhaan giraama (g) qofatu hafa."
+      },
+      "equation": "m = \\frac{\\left(\\frac{\\cancel{\\text{eq}}}{\\cancel{\\text{L}}}\\right) \\times \\left(\\frac{\\text{g}}{\\cancel{\\text{mol}}}\\right) \\times \\cancel{\\text{L}}}{\\left(\\frac{\\cancel{\\text{eq}}}{\\cancel{\\text{mol}}}\\right)} = \\mathbf{\\text{g}}",
+      "resulting_unit": "g"
+    },
+    {
+      "id": "molarity_unit",
+      "title": "Molarity (M) Unit Cancellation",
+      "explanation": {
+        "en": "In Molarity, grams (g) cancel out, leaving mol/L (which equals M).",
+        "om": "Molarity keessatti giraamni (g) wal haquudhaan mol/L (isa M jedhamu) hafa."
+      },
+      "equation": "M = \\frac{\\cancel{\\text{g}}}{\\left(\\frac{\\cancel{\\text{g}}}{\\text{mol}}\\right) \\times \\text{L}} = \\frac{\\text{mol}}{\\text{L}} = \\mathbf{\\text{M}}",
+      "resulting_unit": "mol/L (or M)"
+    },
+    {
+      "id": "molality_unit",
+      "title": "Molality (m) Unit Cancellation",
+      "explanation": {
+        "en": "In Molality, grams (g) cancel out, leaving mol/kg (which equals m).",
+        "om": "Molality keessatti giraamni (g) wal haquudhaan mol/kg (isa m jedhamu) hafa."
+      },
+      "equation": "m_{\\text{molality}} = \\frac{\\cancel{\\text{g}}}{\\left(\\frac{\\cancel{\\text{g}}}{\\text{mol}}\\right) \\times \\text{kg}} = \\frac{\\text{mol}}{\\text{kg}} = \\mathbf{\\text{m}}",
+      "resulting_unit": "mol/kg (or m)"
+    }
+  ]
+}

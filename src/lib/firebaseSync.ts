@@ -4,7 +4,15 @@ import {
   serverTimestamp,
   setDoc,
 } from 'firebase/firestore';
-import { signInWithPopup, signOut, type User } from 'firebase/auth';
+import {
+  createUserWithEmailAndPassword,
+  sendPasswordResetEmail,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  signOut,
+  updateProfile,
+  type User,
+} from 'firebase/auth';
 import type { NoorState } from './db';
 import {
   auth,
@@ -34,6 +42,28 @@ export interface CloudSyncMeta {
 export async function signInWithGoogleForSync(): Promise<User> {
   const result = await signInWithPopup(auth, googleProvider);
   return result.user;
+}
+
+export async function signInWithEmail(email: string, password: string): Promise<User> {
+  const result = await signInWithEmailAndPassword(auth, email.trim(), password);
+  return result.user;
+}
+
+export async function registerWithEmail(
+  fullName: string,
+  email: string,
+  password: string
+): Promise<User> {
+  const result = await createUserWithEmailAndPassword(auth, email.trim(), password);
+  const cleanName = fullName.trim();
+  if (cleanName) {
+    await updateProfile(result.user, { displayName: cleanName });
+  }
+  return result.user;
+}
+
+export async function resetPasswordByEmail(email: string): Promise<void> {
+  await sendPasswordResetEmail(auth, email.trim());
 }
 
 export async function signOutFromSync(): Promise<void> {

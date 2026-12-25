@@ -9,6 +9,7 @@ import {
   Loader2,
 } from 'lucide-react';
 import type { NoorState } from '../lib/db';
+import { formatFirebaseAuthError } from '../lib/authErrors';
 import { auth, firebaseConfig } from '../lib/firebase';
 import {
   getCloudSyncMeta,
@@ -152,7 +153,13 @@ export const CloudSyncCard: React.FC<CloudSyncCardProps> = ({
     try {
       await signInWithGoogleForSync();
     } catch (err) {
-      setErrorMsg(err instanceof Error && err.message.includes('popup-closed') ? null : st.authErr);
+      console.error('CloudSync sign-in error:', err);
+      const parsed = formatFirebaseAuthError(err);
+      setErrorMsg(
+        parsed
+          ? `${parsed.title} ${parsed.hint}${parsed.domainToCopy ? ` ${parsed.domainToCopy}` : ''} (${parsed.code})`
+          : null
+      );
     } finally {
       setBusy(false);
     }

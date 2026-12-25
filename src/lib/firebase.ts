@@ -29,6 +29,7 @@ function createFirestoreInstance(firebaseApp: FirebaseApp): Firestore {
       localCache: persistentLocalCache({
         tabManager: persistentMultipleTabManager(),
       }),
+      experimentalAutoDetectLongPolling: true,
     });
   } catch {
     return getFirestore(firebaseApp);
@@ -94,17 +95,20 @@ export function handleFirestoreError(
 
 let connectionChecked = false;
 
-export async function testFirebaseConnection(): Promise<void> {
-  if (connectionChecked) return;
+export async function testFirebaseConnection(): Promise<boolean> {
+  if (connectionChecked) return true;
   connectionChecked = true;
-  if (typeof navigator !== 'undefined' && !navigator.onLine) return;
+  if (typeof navigator !== 'undefined' && !navigator.onLine) return false;
   try {
     await getDocFromServer(doc(db, 'test', 'connection'));
+    return true;
   } catch (error) {
+    // Permission errors mean Firestore IS reachable and rules are active.
     if (error instanceof Error && error.message.includes('the client is offline')) {
-      console.error('Please check your Firebase configuration.');
+      console.warn('Firestore appears offline or blocked by the current network.');
+      return false;
     }
-    // Permission errors on test/connection are expected when rules restrict access.
+    return true;
   }
 }
 

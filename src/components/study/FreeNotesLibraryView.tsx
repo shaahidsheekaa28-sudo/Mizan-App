@@ -1,11 +1,12 @@
 import React, { useMemo, useState } from 'react';
-import { Bookmark, BookmarkCheck, FolderOpen, Search } from 'lucide-react';
+import { Bookmark, BookmarkCheck, FolderOpen, Languages, NotebookPen, Search } from 'lucide-react';
 import {
   FREE_NOTES,
   NOTES_BOOKMARK_KEY,
   STUDY_HUB_TEXTS,
 } from '../../data/studyHubData';
 import type { Language } from '../../types';
+import { BilingualGuidesView } from './BilingualGuidesView';
 
 interface FreeNotesLibraryViewProps {
   lang: Language;
@@ -28,6 +29,7 @@ export const FreeNotesLibraryView: React.FC<FreeNotesLibraryViewProps> = ({
   onOpenPdfLibrary,
 }) => {
   const st = STUDY_HUB_TEXTS[lang];
+  const [viewTab, setViewTab] = useState<'guides' | 'notes'>('guides');
   const [query, setQuery] = useState('');
   const [subject, setSubject] = useState('All');
   const [savedOnly, setSavedOnly] = useState(false);
@@ -67,6 +69,37 @@ export const FreeNotesLibraryView: React.FC<FreeNotesLibraryViewProps> = ({
 
   return (
     <div className="space-y-4">
+      <div className="inline-flex w-full flex-wrap items-center gap-1.5 rounded-2xl border border-[#D7E2DC] bg-white p-1.5 dark:border-[#223B32] dark:bg-[#11201B] sm:w-auto">
+        <button
+          type="button"
+          onClick={() => setViewTab('guides')}
+          className={`inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-xl px-4 text-xs font-semibold whitespace-nowrap transition-colors sm:flex-initial cursor-pointer ${
+            viewTab === 'guides'
+              ? 'bg-[#065F46] text-white dark:bg-[#10B981] dark:text-[#04231A]'
+              : 'text-[#425A51] hover:bg-[#F4F7F5] dark:text-[#A9C0B6] dark:hover:bg-[#182C25]'
+          }`}
+        >
+          <Languages className="h-4 w-4" />
+          Bilingual Guides (EN + OM)
+        </button>
+        <button
+          type="button"
+          onClick={() => setViewTab('notes')}
+          className={`inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-xl px-4 text-xs font-semibold whitespace-nowrap transition-colors sm:flex-initial cursor-pointer ${
+            viewTab === 'notes'
+              ? 'bg-[#065F46] text-white dark:bg-[#10B981] dark:text-[#04231A]'
+              : 'text-[#425A51] hover:bg-[#F4F7F5] dark:text-[#A9C0B6] dark:hover:bg-[#182C25]'
+          }`}
+        >
+          <NotebookPen className="h-4 w-4" />
+          Quick Notes &amp; Formulas
+        </button>
+      </div>
+
+      {viewTab === 'guides' ? (
+        <BilingualGuidesView lang={lang} />
+      ) : (
+      <>
       <div className="rounded-3xl border border-[#D7E2DC] bg-white p-4 dark:border-[#223B32] dark:bg-[#11201B] sm:p-5">
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
           <div className="relative flex-1">
@@ -178,6 +211,8 @@ export const FreeNotesLibraryView: React.FC<FreeNotesLibraryViewProps> = ({
           );
         })}
       </div>
+      </>
+      )}
     </div>
   );
 };

@@ -120,6 +120,13 @@ export default function App() {
   const [logoFallback, setLogoFallback] = useState(false);
   const [authUser, setAuthUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
+  const [offlineBypass, setOfflineBypass] = useState<boolean>(() => {
+    try {
+      return sessionStorage.getItem('mizan_offline_bypass') === '1';
+    } catch {
+      return false;
+    }
+  });
 
   const isOnline = useOnlineStatus();
   const t = TRANSLATIONS[lang];
@@ -552,7 +559,7 @@ export default function App() {
     );
   }
 
-  if (!authUser) {
+  if (!authUser && !offlineBypass) {
     return (
       <LoginScreen
         lang={lang}
@@ -560,10 +567,24 @@ export default function App() {
         onChangeLang={setLang}
         onToggleTheme={() => setIsDark((d) => !d)}
         onSignedIn={(user) => {
+          try {
+            sessionStorage.removeItem('mizan_offline_bypass');
+          } catch {
+            // ignore
+          }
+          setOfflineBypass(false);
           setAuthUser(user);
           setActiveTab('home');
           setToolsOpen(false);
           setStudyHubOpen(false);
+        }}
+        onContinueOffline={() => {
+          try {
+            sessionStorage.setItem('mizan_offline_bypass', '1');
+          } catch {
+            // ignore
+          }
+          setOfflineBypass(true);
         }}
       />
     );
