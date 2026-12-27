@@ -29,7 +29,7 @@ function createFirestoreInstance(firebaseApp: FirebaseApp): Firestore {
       localCache: persistentLocalCache({
         tabManager: persistentMultipleTabManager(),
       }),
-      experimentalAutoDetectLongPolling: true,
+      experimentalForceLongPolling: true,
     });
   } catch {
     return getFirestore(firebaseApp);
@@ -67,6 +67,21 @@ export interface FirestoreErrorInfo {
   };
 }
 
+export function isFirestoreOfflineError(error: unknown): boolean {
+  const code =
+    error && typeof error === 'object' && 'code' in error && typeof error.code === 'string'
+      ? error.code
+      : '';
+  const message = error instanceof Error ? error.message : String(error ?? '');
+  return (
+    code === 'unavailable' ||
+    code === 'failed-precondition' ||
+    message.includes('the client is offline') ||
+    message.includes('client is offline') ||
+    message.includes('unavailable')
+  );
+}
+
 export function handleFirestoreError(
   error: unknown,
   operationType: OperationType,
@@ -89,6 +104,10 @@ export function handleFirestoreError(
     operationType,
     path,
   };
+  if (isFirestoreOfflineError(error)) {
+    console.warn('Firestore offline (will retry when connected):', path);
+    throw new Error('FIRESTORE_OFFLINE');
+  }
   console.error('Firestore Error: ', JSON.stringify(errInfo));
   throw new Error(JSON.stringify(errInfo));
 }

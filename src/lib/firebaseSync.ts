@@ -1,6 +1,7 @@
 import {
   doc,
   getDoc,
+  getDocFromCache,
   serverTimestamp,
   setDoc,
 } from 'firebase/firestore';
@@ -19,6 +20,7 @@ import {
   db,
   googleProvider,
   handleFirestoreError,
+  isFirestoreOfflineError,
   OperationType,
 } from './firebase';
 
@@ -88,6 +90,9 @@ export async function saveUserProfile(user: User): Promise<void> {
       { merge: true }
     );
   } catch (error) {
+    if (isFirestoreOfflineError(error)) {
+      return;
+    }
     handleFirestoreError(error, OperationType.WRITE, profilePath);
   }
 }
@@ -128,16 +133,25 @@ function applyLocalProgress(data: Record<string, unknown>): void {
 
 export async function getCloudSyncMeta(uid: string): Promise<CloudSyncMeta | null> {
   const path = `users/${uid}/mizan/main`;
+  const parseMeta = (data: Record<string, unknown>): CloudSyncMeta => ({
+    updatedAtIso: typeof data.updatedAtIso === 'string' ? data.updatedAtIso : null,
+    studentCount: Array.isArray(data.students) ? data.students.length : 0,
+    hifzCount: Array.isArray(data.hifzLogs) ? data.hifzLogs.length : 0,
+  });
   try {
     const snap = await getDoc(mainDocRef(uid));
     if (!snap.exists()) return null;
-    const data = snap.data() as Record<string, unknown>;
-    return {
-      updatedAtIso: typeof data.updatedAtIso === 'string' ? data.updatedAtIso : null,
-      studentCount: Array.isArray(data.students) ? data.students.length : 0,
-      hifzCount: Array.isArray(data.hifzLogs) ? data.hifzLogs.length : 0,
-    };
+    return parseMeta(snap.data() as Record<string, unknown>);
   } catch (error) {
+    if (isFirestoreOfflineError(error)) {
+      try {
+        const cached = await getDocFromCache(mainDocRef(uid));
+        if (!cached.exists()) return null;
+        return parseMeta(cached.data() as Record<string, unknown>);
+      } catch {
+        return null;
+      }
+    }
     handleFirestoreError(error, OperationType.GET, path);
   }
 }

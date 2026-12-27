@@ -9,7 +9,7 @@ import {
   Loader2,
 } from 'lucide-react';
 import type { NoorState } from '../lib/db';
-import { formatFirebaseAuthError } from '../lib/authErrors';
+import { formatFirebaseAuthError, isExpectedAuthError } from '../lib/authErrors';
 import { auth, firebaseConfig } from '../lib/firebase';
 import {
   getCloudSyncMeta,
@@ -153,7 +153,9 @@ export const CloudSyncCard: React.FC<CloudSyncCardProps> = ({
     try {
       await signInWithGoogleForSync();
     } catch (err) {
-      console.error('CloudSync sign-in error:', err);
+      if (!isExpectedAuthError(err)) {
+        console.error('CloudSync sign-in error:', err);
+      }
       const parsed = formatFirebaseAuthError(err);
       setErrorMsg(
         parsed
@@ -187,7 +189,13 @@ export const CloudSyncCard: React.FC<CloudSyncCardProps> = ({
       onNotify(st.savedOk);
     } catch (err) {
       const msg = err instanceof Error ? err.message : '';
-      setErrorMsg(msg.includes('permission') || msg.includes('PERMISSION_DENIED') ? st.rulesErr : msg || st.rulesErr);
+      setErrorMsg(
+        msg === 'FIRESTORE_OFFLINE'
+          ? st.offlineHint
+          : msg.includes('permission') || msg.includes('PERMISSION_DENIED')
+          ? st.rulesErr
+          : msg || st.rulesErr
+      );
     } finally {
       setBusy(false);
     }
@@ -213,7 +221,13 @@ export const CloudSyncCard: React.FC<CloudSyncCardProps> = ({
         onNotify(st.restoredOk);
       } catch (err) {
         const msg = err instanceof Error ? err.message : '';
-        setErrorMsg(msg.includes('permission') || msg.includes('PERMISSION_DENIED') ? st.rulesErr : msg || st.rulesErr);
+        setErrorMsg(
+          msg === 'FIRESTORE_OFFLINE'
+            ? st.offlineHint
+            : msg.includes('permission') || msg.includes('PERMISSION_DENIED')
+            ? st.rulesErr
+            : msg || st.rulesErr
+        );
       } finally {
         setBusy(false);
       }

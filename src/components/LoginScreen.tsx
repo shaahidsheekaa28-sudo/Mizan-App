@@ -13,7 +13,7 @@ import {
   Sun,
 } from 'lucide-react';
 import type { User } from 'firebase/auth';
-import { formatFirebaseAuthError } from '../lib/authErrors';
+import { formatFirebaseAuthError, isExpectedAuthError } from '../lib/authErrors';
 import {
   registerWithEmail,
   resetPasswordByEmail,
@@ -204,8 +204,17 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
           : await registerWithEmail(fullName, email, password);
       onSignedIn(user);
     } catch (err) {
-      console.error('Email Auth error:', err);
-      setAuthErr(formatFirebaseAuthError(err));
+      if (!isExpectedAuthError(err)) {
+        console.error('Email Auth error:', err);
+      }
+      const formatted = formatFirebaseAuthError(err);
+      if (formatted?.autoSwitchToSignIn) {
+        setMode('signin');
+        setInfoMsg(`${formatted.title} ${formatted.hint}`);
+        setAuthErr(null);
+      } else {
+        setAuthErr(formatted);
+      }
     } finally {
       setBusy(false);
     }
@@ -223,6 +232,9 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
       await resetPasswordByEmail(email);
       setInfoMsg(lt.resetSent);
     } catch (err) {
+      if (!isExpectedAuthError(err)) {
+        console.error('Password reset error:', err);
+      }
       setAuthErr(formatFirebaseAuthError(err));
     } finally {
       setBusy(false);
@@ -238,7 +250,9 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
       const user = await signInWithGoogleForSync();
       onSignedIn(user);
     } catch (err) {
-      console.error('Google Sign-In error:', err);
+      if (!isExpectedAuthError(err)) {
+        console.error('Google Sign-In error:', err);
+      }
       setAuthErr(formatFirebaseAuthError(err));
     } finally {
       setBusy(false);
